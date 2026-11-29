@@ -15,7 +15,7 @@
     "check:all": "node scripts/check-all.mjs"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.1",
     "jsdom": "^31.0.1",
     "vitest": "^5.0.1"
   }
