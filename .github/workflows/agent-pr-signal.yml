@@ -52,7 +52,7 @@ jobs:
           fs.writeFileSync('agent-pr-event.json', JSON.stringify(payload) + '\n', { mode: 0o600 });
           NODE
       - name: Upload the metadata-only event envelope
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7
         with:
           name: agent-pr-event-${{ github.run_id }}
           path: agent-pr-event.json
