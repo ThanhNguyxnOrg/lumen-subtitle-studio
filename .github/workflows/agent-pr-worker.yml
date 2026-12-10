@@ -101,7 +101,7 @@ jobs:
           if (!Number.isSafeInteger(prNumber) || prNumber < 1) {
             throw new Error('Event artifact contains an invalid pull request number');
           }
-          if (!/^[0-9a-f]{40}$/.test(headSha)) {
+          if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(headSha)) {
             throw new Error('Event artifact contains an invalid pull request head SHA');
           }
           if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(headRepository)) {

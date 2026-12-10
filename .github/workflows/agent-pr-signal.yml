@@ -46,7 +46,7 @@ jobs:
           if (!['pull_request', 'pull_request_target'].includes(payload.source_event)) {
             throw new Error('GitHub did not provide a trusted pull request source event');
           }
-          if (!/^[0-9a-f]{40}$/i.test(payload.head_sha)) {
+          if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i.test(payload.head_sha)) {
             throw new Error('GitHub did not provide a valid pull request head SHA');
           }
           fs.writeFileSync('agent-pr-event.json', JSON.stringify(payload) + '\n', { mode: 0o600 });
